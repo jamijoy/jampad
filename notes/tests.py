@@ -38,4 +38,11 @@ class NoteApiTests(APITestCase):
         self.assertEqual(delete_response.status_code, status.HTTP_204_NO_CONTENT)
         self.assertFalse(Note.objects.filter(id=note_id).exists())
 
+class LandingPageTests(APITestCase):
+    def test_landing_page(self):
+        response = self.client.get(reverse("landing"))
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertTemplateUsed(response, "notes/landing.html")
+
 # Create your tests here.
