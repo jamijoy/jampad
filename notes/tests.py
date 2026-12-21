@@ -1,4 +1,4 @@
-from django.test import TestCase
+from django.contrib.auth import get_user_model
 from django.urls import reverse
 from rest_framework import status
 from rest_framework.test import APITestCase
@@ -37,6 +37,41 @@ class NoteApiTests(APITestCase):
         delete_response = self.client.delete(detail_url)
         self.assertEqual(delete_response.status_code, status.HTTP_204_NO_CONTENT)
         self.assertFalse(Note.objects.filter(id=note_id).exists())
+
+
+class UserListApiTests(APITestCase):
+    def test_users_endpoint_returns_user_list_without_sensitive_fields(self):
+        user_model = get_user_model()
+        user_model.objects.create_user(
+            username="alice",
+            password="test-password",
+            first_name="Alice",
+            last_name="Example",
+            email="alice@example.com",
+        )
+
+        response = self.client.get(reverse("user-list"))
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(
+            response.data,
+            [
+                {
+                    "id": 1,
+                    "username": "alice",
+                    "first_name": "Alice",
+                    "last_name": "Example",
+                }
+            ],
+        )
+        self.assertNotIn("email", response.data[0])
+        self.assertNotIn("password", response.data[0])
+
+    def test_root_users_endpoint_is_available(self):
+        response = self.client.get(reverse("users"))
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+
 
 class LandingPageTests(APITestCase):
     def test_landing_page(self):
