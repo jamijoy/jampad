@@ -19,6 +19,9 @@ from django.urls import include, path
 
 from notes.views import UserListView, landing
 
+"""
+            URLS
+"""
 urlpatterns = [
     path('', landing, name='landing'),
     path('users/', UserListView.as_view(), name='users'),
