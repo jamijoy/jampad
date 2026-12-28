@@ -1,4 +1,5 @@
 from django.contrib.auth import get_user_model
+from django.http import JsonResponse
 from django.shortcuts import render
 from rest_framework import generics, viewsets
 
@@ -8,6 +9,13 @@ from .serializers import NoteSerializer, UserSerializer
 
 def landing(request):
     return render(request, "notes/landing.html")
+
+
+def health(request):
+    return JsonResponse({"status": "ok"})
+
+def about(request):
+    return render(request, "notes/about.html")
 
 
 class NoteViewSet(viewsets.ModelViewSet):

@@ -17,13 +17,15 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import include, path
 
-from notes.views import UserListView, landing
+from notes.views import UserListView, health, landing, about
 
 """
             URLS
 """
 urlpatterns = [
     path('', landing, name='landing'),
+    path('health', health, name='health'),
+    path('about', about, name='about'),
     path('users/', UserListView.as_view(), name='users'),
     path('admin/', admin.site.urls),
     path('api/', include('notes.urls')),

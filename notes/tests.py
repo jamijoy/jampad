@@ -80,4 +80,12 @@ class LandingPageTests(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertTemplateUsed(response, "notes/landing.html")
 
+
+class HealthApiTests(APITestCase):
+    def test_health_endpoint(self):
+        response = self.client.get(reverse("health"))
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.json(), {"status": "ok"})
+
 # Create your tests here.
